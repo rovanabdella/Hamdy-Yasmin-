@@ -1,0 +1,108 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hamdy & Yasmin — Share Wedding Memories With Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#ffffff;--accent:#b78b2b;--muted:#e9e3dc;--text:#1f1f1f;--card:#fff;--radius:16px}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,Arial;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:32px}
+    .site{width:100%;max-width:980px;border-radius:20px;box-shadow:0 12px 40px rgba(15,15,15,0.08);overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,0.98))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:28px 36px}
+    .brand{display:flex;gap:18px;align-items:center}
+    .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#fff 0%, #f7efe6 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(183,139,43,0.08);border:1px solid rgba(183,139,43,0.07)}
+    .logo h1{font-family:Playfair Display;margin:0;color:var(--accent);font-size:20px}
+    .title{line-height:1}
+    .title h2{margin:0;font-family:Playfair Display;font-size:20px;color:var(--text)}
+    .title p{margin:0;font-size:14px;color:#6b6b6b}
+    .lang-toggle{display:flex;gap:8px;align-items:center}
+    .btn{background:var(--accent);color:white;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(183,139,43,0.18)}
+    main{padding:24px 36px 36px}
+    .hero{display:flex;gap:30px;align-items:center}
+    .hero-left{flex:1}
+    .headline{font-family:Playfair Display;font-size:32px;margin:0 0 10px}
+    .sub{color:#6b6b6b;margin:0 0 18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 8px 28px rgba(15,15,15,0.03);border:1px solid rgba(15,15,15,0.03)}
+    .qr{width:150px}
+    .gallery{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+    .thumb{height:120px;border-radius:10px;background:var(--muted);display:flex;align-items:center;justify-content:center;color:#aaa;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    footer{padding:18px 36px;border-top:1px solid #f2efe9;display:flex;justify-content:space-between;align-items:center}
+    small{color:#8a8a8a}
+    :root[dir='rtl'] .title h2{font-size:20px}
+    @media (max-width:720px){.hero{flex-direction:column;align-items:flex-start}header{padding:20px}main{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="site" id="site">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <h1>H&Y</h1>
+        </div>
+        <div class="title">
+          <h2 id="main-title">Hamdy &amp; Yasmin — Share Wedding Memories With Us</h2>
+          <p id="subtitle">We'd love to see the moments you captured 📸</p>
+        </div>
+      </div>
+      <div class="lang-toggle">
+        <button class="btn ghost" id="lang-switch">العربي</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1 class="headline" id="headline">Share Wedding Memories With Us</h1>
+          <p class="sub" id="lead">Click the button to upload the shots you captured during the wedding. Thank you for sharing your memories!</p>
+          <div class="actions" style="margin-top:12px">
+            <a id="uploadBtn" class="btn" target="_blank" rel="noopener">📸 Upload the shots you captured</a>
+            <a id="altLink" class="btn ghost" target="_blank" rel="noopener">🔗 Add another upload link</a>
+            <label class="card" style="display:inline-flex;align-items:center;gap:10px;cursor:pointer">
+              <input id="localUpload" type="file" accept="image/*" multiple style="display:none">
+              <span style="font-weight:600">Preview your shots (local)</span>
+            </label>
+          </div>
+          <div class="gallery" id="gallery" aria-live="polite"></div>
+        </div>
+        <aside style="width:220px">
+          <div class="card" style="text-align:center">
+            <div style="font-weight:700;margin-bottom:8px">Share with QR</div>
+            <img id="qrImg" class="qr" src="" alt="QR code to Google Form">
+            <div style="font-size:12px;color:#666;margin-top:8px">Scan to open the upload form</div>
+          </div>
+          <div class="card" style="margin-top:12px;text-align:center">
+            <div style="font-weight:700;margin-bottom:8px">Quick info</div>
+            <div style="font-size:13px;color:#666">Hamdy &amp; Yasmin</div>
+            <div style="font-size:12px;color:#999;margin-top:6px">Royal • Simple • Elegant</div>
+          </div>
+        </aside>
+      </section>
+      <div style="margin-top:18px;color:#6b6b6b;font-size:13px">Note: The primary upload button opens the Google Form you created. Guests should use that form to actually submit files (the local preview does not upload anything).</div>
+    </main>
+    <footer>
+      <small id="footer-text">© Hamdy &amp; Yasmin • Share Wedding Memories</small>
+      <small>English • العربية</small>
+    </footer>
+  </div>
+  <script>
+    const GOOGLE_FORM_LINK='https://forms.gle/uDGHBGtUPWfex86c8';
+    const SECONDARY_LINK='#';
+    const DEFAULT_LANG='en';
+    const uploadBtn=document.getElementById('uploadBtn');
+    const altLink=document.getElementById('altLink');
+    const qrImg=document.getElementById('qrImg');
+    const localUpload=document.getElementById('localUpload');
+    const gallery=document.getElementById('gallery');
+    const langSwitch=document.getElementById('lang-switch');
+    const site=document.getElementById('site');
+    uploadBtn.href=GOOGLE_FORM_LINK;
+    altLink.href=SECONDARY_LINK;
+    function setQR(url){try{const encoded=encodeURIComponent(url);const qrUrl=`https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=${encoded}`;qrImg.src=qrUrl}catch(e){console.warn(e)}}
+    setQR(GOOGLE_FORM_LINK);
+    localUpload.addEventListener('change',(ev)=>{gallery.innerHTML='';const files=Array.from(ev.target.files).slice(0,24);files.forEach(file=>{const reader=new FileReader();const div=document.createElement('div');div.className='thumb';reader.onload=e=>{const img=document.createElement('img');img.src=e.target.result;img.alt=file.name;div.appendChild(img)};reader.readAsDataURL(file);gallery.appendChild(div)})});
+    const STR={en:{mainTitle:'Hamdy & Yasmin — Share Wedding Memories With Us',subtitle:"We'd love to see the moments you captured 📸",headline:'Share Wedding Memories With Us',lead:'Click the button to upload the shots you captured during the wedding. Thank you for sharing your memories!',uploadText:'📸 Upload the shots you captured',altText:'🔗 Add another upload link',previewText:'Preview your shots (local)'},ar:{mainTitle:'حمدي & ياسمين — شاركنا ذكريات الفرح',subtitle
